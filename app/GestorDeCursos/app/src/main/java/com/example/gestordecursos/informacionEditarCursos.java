@@ -8,7 +8,7 @@ import android.view.View;
 
 public class informacionEditarCursos extends AppCompatActivity {
 
-    FuncionesVarias fv = new FuncionesVarias();
+    final FuncionesVarias fv = FuncionesVarias.getInstanceFuncionesVarias();
     String dni;
     String id_curso;
     String clase;

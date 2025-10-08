@@ -28,7 +28,7 @@ import java.util.Map;
 public class RealizarCursos extends AppCompatActivity {
 
     // Variables de la clase
-    FuncionesVarias fv = new FuncionesVarias();
+    final FuncionesVarias fv = FuncionesVarias.getInstanceFuncionesVarias();
     String dni;
     String id_curso;
     String clase;

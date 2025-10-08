@@ -34,7 +34,7 @@ public class signIn extends AppCompatActivity {
     TextView email;
     TextView us;
     TextView contra;
-    FuncionesVarias fv = new FuncionesVarias();
+    final FuncionesVarias fv = FuncionesVarias.getInstanceFuncionesVarias();
     String var_existeUsuario = "";
     List<String> listaUsuarios;
 

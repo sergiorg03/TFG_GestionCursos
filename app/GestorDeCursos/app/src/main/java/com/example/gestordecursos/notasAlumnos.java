@@ -33,7 +33,7 @@ import java.util.Map;
  */
 public class notasAlumnos extends AppCompatActivity {
 
-    FuncionesVarias fv = new FuncionesVarias();
+    final FuncionesVarias fv = FuncionesVarias.getInstanceFuncionesVarias();
     String dni;
     ImageButton marks;
     EditText ET_dni;

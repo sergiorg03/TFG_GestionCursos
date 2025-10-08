@@ -37,7 +37,7 @@ import java.util.Map;
  */
 public class EditorCursos extends AppCompatActivity {
 
-    FuncionesVarias fv = new FuncionesVarias();
+    final FuncionesVarias fv = FuncionesVarias.getInstanceFuncionesVarias();
     String dni;
     String id_curso;
     String clase;

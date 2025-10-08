@@ -42,7 +42,7 @@ import java.util.Map;
 public class cursosAlumnos extends AppCompatActivity {
 
     // Variables
-    FuncionesVarias fv = new FuncionesVarias();
+    final FuncionesVarias fv = FuncionesVarias.getInstanceFuncionesVarias();
     String dni;
     int lineaSalto;
 

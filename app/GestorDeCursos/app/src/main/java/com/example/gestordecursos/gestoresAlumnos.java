@@ -28,7 +28,7 @@ import java.util.List;
  */
 public class gestoresAlumnos extends AppCompatActivity {
 
-    FuncionesVarias fv = new FuncionesVarias();
+    final FuncionesVarias fv = FuncionesVarias.getInstanceFuncionesVarias();
     String dni_profesor;
     String clase;
     Class claseAnterior;

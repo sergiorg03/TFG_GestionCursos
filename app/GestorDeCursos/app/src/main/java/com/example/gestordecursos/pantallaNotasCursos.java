@@ -26,7 +26,7 @@ import java.util.List;
  */
 public class pantallaNotasCursos extends AppCompatActivity {
 
-    FuncionesVarias fv = new FuncionesVarias();
+    final FuncionesVarias fv = FuncionesVarias.getInstanceFuncionesVarias();
     String dni;
     String idcurso;
     String nombreCurso;

@@ -28,7 +28,7 @@ import java.util.List;
 
 public class PerfilAlumnos extends AppCompatActivity {
 
-    FuncionesVarias fv = new FuncionesVarias();
+    final FuncionesVarias fv = FuncionesVarias.getInstanceFuncionesVarias();
     String dni_g;
     String dni_a;
     String clase;

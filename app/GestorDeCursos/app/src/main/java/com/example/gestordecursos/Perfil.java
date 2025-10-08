@@ -32,7 +32,7 @@ import java.util.Map;
  */
 public class Perfil extends AppCompatActivity {
 
-    FuncionesVarias fv = new FuncionesVarias();
+    final FuncionesVarias fv = FuncionesVarias.getInstanceFuncionesVarias();
     String dni;
     String nombreClase;
     Class claseAnterior;

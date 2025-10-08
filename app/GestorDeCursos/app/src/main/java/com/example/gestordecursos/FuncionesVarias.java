@@ -20,17 +20,25 @@ import java.util.regex.Pattern;
 /**
  * Clase para la creacion de las funciones de validaciones y otras varias.
  */
-public class FuncionesVarias {
+public final class FuncionesVarias {
 
     //IP conexion PC sobremesa
     private String IP;
     private String URL;
     private final char[] LETRAS = {'T', 'R', 'W', 'A', 'G', 'M', 'Y', 'F', 'P', 'D', 'X', 'B', 'N', 'J', 'Z', 'S', 'Q', 'V', 'H', 'L', 'C', 'K', 'E'};
+    static FuncionesVarias fv;
 
-    public FuncionesVarias (){
-        this.IP = "192.168.135.37"; // Se deberá cambiar el valor de esta variable por el valor de la IP del propio ordenador para el correcto funcionamiento de la APP.
+    private FuncionesVarias (){
+        this.IP = "192.168.1.105"; // Se deberá cambiar el valor de esta variable por el valor de la IP del propio ordenador para el correcto funcionamiento de la APP.
         this.URL = "http://"+this.IP+"/tfg/app/API/";
         //System.out.println("IP: "+IP + " URL: "+ URL);
+    }
+
+    public static FuncionesVarias getInstanceFuncionesVarias(){
+        if (fv == null){
+            fv = new FuncionesVarias();
+        }
+        return fv;
     }
 
     public FuncionesVarias (String IP){
@@ -49,7 +57,6 @@ public class FuncionesVarias {
 
     /**
      * Metodo SET
-     * @return -- Devuelve la URL
      */
     public void setURL(String URL){
         this.URL = URL;

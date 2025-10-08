@@ -35,7 +35,7 @@ public class MainActivity extends AppCompatActivity {
 
     TextView usuario = null;
     TextView contra = null;
-    FuncionesVarias fv = new FuncionesVarias();
+    final FuncionesVarias fv = FuncionesVarias.getInstanceFuncionesVarias();
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {

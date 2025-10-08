@@ -41,7 +41,7 @@ import java.util.Map;
  */
 public class cursosGestores extends AppCompatActivity {
 
-    FuncionesVarias fv = new FuncionesVarias();
+    final FuncionesVarias fv = FuncionesVarias.getInstanceFuncionesVarias();
     String dni;
     int lineaSalto;
     String id_curso1;
