@@ -12,6 +12,7 @@ import android.provider.OpenableColumns;
 import android.view.View;
 import android.widget.ImageView;
 import android.widget.TextView;
+import android.widget.Toast;
 
 import com.android.volley.Request;
 import com.android.volley.RequestQueue;
@@ -24,11 +25,17 @@ import org.json.JSONArray;
 import org.json.JSONException;
 import org.json.JSONObject;
 
+import java.io.BufferedInputStream;
+import java.io.BufferedReader;
+import java.io.DataOutputStream;
 import java.io.File;
 import java.io.FileOutputStream;
 import java.io.IOException;
 import java.io.InputStream;
+import java.io.InputStreamReader;
 import java.io.OutputStream;
+import java.net.HttpURLConnection;
+import java.net.URL;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
@@ -41,6 +48,7 @@ import java.util.Map;
  */
 public class cursosGestores extends AppCompatActivity {
 
+    private static final int PICK_PDF_REQUEST = 1;
     final FuncionesVarias fv = FuncionesVarias.getInstanceFuncionesVarias();
     String dni;
     int lineaSalto;
@@ -86,6 +94,7 @@ public class cursosGestores extends AppCompatActivity {
     ImageView ib_del9;
     ImageView ib_edit10;
     ImageView ib_del10;
+    private Uri pdfUri;
 
 
     @Override
@@ -637,9 +646,21 @@ public class cursosGestores extends AppCompatActivity {
 
         Intent i = new Intent(Intent.ACTION_GET_CONTENT);
         i.setType("application/pdf");// Asignamos el tipo de archivo
-        startActivityForResult(i, 10);// Comenzamos el intent para obtener el pdf
+        i.addCategory(Intent.CATEGORY_OPENABLE);
+        startActivityForResult(Intent.createChooser(i, "Selecciona un archivo PDF"), PICK_PDF_REQUEST);
+
+        /**
+         * Código tfg
+         */
+        //startActivityForResult(i, 10);// Comenzamos el intent para obtener el pdf
     }
 
+    /**
+     * Código TFG
+     * @param requestCode
+     * @param resultCode
+     * @param data
+     * / -- TODO: QUITAR ESPACIO
     @Override
     protected void onActivityResult(int requestCode, int resultCode, Intent data) {
         super.onActivityResult(requestCode, resultCode, data);
@@ -657,7 +678,7 @@ public class cursosGestores extends AppCompatActivity {
     /**
      * Metodo que copia un archivo pdf de un lugar en el dispositivo movil a la carpeta de descargas
      * @param url -- ruta del pdf
-     */
+     * / -- TODO: QUITAR ESPACIO
     public void copiarPDF(Uri url) {
         // Ruta a la carpeta donde estan todos los cursos almacenados.
         final String ruta = "/storage/self/primary/Download"+ File.separator + "cursos/";
@@ -693,11 +714,12 @@ public class cursosGestores extends AppCompatActivity {
         // crearTest(); Enviar dni, id_curso, clase
     }
 
+
     /**
      * Metodo que añade el curso a la base de datos
      * @param nombreCurso -- Nombre del curso
      * @param ruta_pdf -- ruta del pdf a guardar
-     */
+     * / -- TODO: QUITAR ESPACIO
     public void addCourseBD(String nombreCurso, String ruta_pdf){
         System.out.println("Nombre del curso = "+ nombreCurso);
 
@@ -750,10 +772,11 @@ public class cursosGestores extends AppCompatActivity {
         // añadimos la peticion a la cola
         rq.add(sr);
     }
+     */
 
     /**
      * Metodo que obtiene el nombre de un archivo en el almacenamiento externo del didpositivo
-     * @param u -- ruta del archivo del que obtendremos el nombre
+     * @ param u -- ruta del archivo del que obtendremos el nombre
      * @return -- Devolvemos el nombre del archivo.
      */
     public String obtenerNombreArchivo(Uri u){
@@ -774,6 +797,139 @@ public class cursosGestores extends AppCompatActivity {
         }
 
         return nombre;
+    }
+
+    @Override
+    public void onActivityResult(int requestCode, int resultCode, Intent data){
+
+        super.onActivityResult(requestCode, resultCode, data);
+
+        if (requestCode == PICK_PDF_REQUEST && resultCode == RESULT_OK && data != null && data.getData() != null) {
+            pdfUri = data.getData();
+            fv.mostrarMensaje(this, "PDF seleccionado correctamente. ");
+
+            Uri pdf = data.getData();
+            //System.out.println("Nombre: "+obtenerNombreArchivo(pdf));
+            System.out.println(pdf);
+            // TODO: Lograr obtener la ruta al PDF para poder enviarla al método a continuación y poder enviar el PDF a la API
+            sendPDF(obtenerNombreArchivo(pdf), copyPDFToTempFile(pdf));
+        }
+    }
+
+    /**
+     * Metodo para enviar el PDF a la API
+     */
+    private void sendPDF(String nombre, String ruta){
+        if (pdfUri == null) {
+            Toast.makeText(this, "Selecciona un archivo PDF primero", Toast.LENGTH_SHORT).show();
+            return;
+        }
+        new Thread(() -> {
+
+            String boundary = "*****" + Long.toString(System.currentTimeMillis()) + "*****";
+            String LINE_FEED = "\r\n";
+
+            try {
+                URL url = new URL(fv.getURL()+"addCourse.php");
+                HttpURLConnection connection = (HttpURLConnection) url.openConnection();
+                connection.setUseCaches(false);
+                connection.setDoOutput(true);
+                connection.setDoInput(true);
+                connection.setRequestMethod("POST");
+                connection.setRequestProperty("Content-Type", "multipart/form-data; boundary=" + boundary);
+
+                DataOutputStream outputStream = new DataOutputStream(connection.getOutputStream());
+
+                // Parte 1: JSON de datos
+                JSONObject json = new JSONObject();
+                json.put("nombre", nombre);
+                json.put("ruta_pdf", ruta);
+                json.put("dni", dni);
+
+                outputStream.writeBytes("--" + boundary + LINE_FEED);
+                outputStream.writeBytes("Content-Disposition: form-data; name=\"json\"" + LINE_FEED);
+                outputStream.writeBytes("Content-Type: application/json; charset=UTF-8" + LINE_FEED);
+                outputStream.writeBytes(LINE_FEED);
+                outputStream.writeBytes(json.toString());
+                outputStream.writeBytes(LINE_FEED);
+
+                // Parte 2: el archivo PDF
+                InputStream inputStream = getContentResolver().openInputStream(pdfUri);
+                outputStream.writeBytes("--" + boundary + LINE_FEED);
+                outputStream.writeBytes("Content-Disposition: form-data; name=\"archivo\"; filename=\"documento.pdf\"" + LINE_FEED);
+                outputStream.writeBytes("Content-Type: application/pdf" + LINE_FEED);
+                outputStream.writeBytes(LINE_FEED);
+
+                byte[] buffer = new byte[4096];
+                int bytesRead;
+                while ((bytesRead = inputStream.read(buffer)) != -1) {
+                    outputStream.write(buffer, 0, bytesRead);
+                }
+                outputStream.writeBytes(LINE_FEED);
+                inputStream.close();
+
+                // Cierre de multipart
+                outputStream.writeBytes("--" + boundary + "--" + LINE_FEED);
+                outputStream.flush();
+                outputStream.close();
+
+                // Leer respuesta del servidor
+                int responseCode = connection.getResponseCode();
+                if (responseCode == HttpURLConnection.HTTP_OK) {
+                    InputStream responseStream = new BufferedInputStream(connection.getInputStream());
+                    BufferedReader reader = new BufferedReader(new InputStreamReader(responseStream));
+                    StringBuilder response = new StringBuilder();
+                    String line;
+                    while ((line = reader.readLine()) != null) {
+                        response.append(line);
+                    }
+                    reader.close();
+
+                    runOnUiThread(() -> Toast.makeText(this, "PDF subido correctamente", Toast.LENGTH_LONG).show());
+                } else {
+                    runOnUiThread(() -> Toast.makeText(this, "Error al subir: " + responseCode, Toast.LENGTH_LONG).show());
+                }
+
+                connection.disconnect();
+
+            }catch (Exception e){
+                System.out.println("CURSOSGESTORES:SENDPDF: HA PETADO EN EL TRYCATCH. ");
+                e.printStackTrace();
+                runOnUiThread(() -> Toast.makeText(this, "Error: " + e.getMessage(), Toast.LENGTH_LONG).show());
+            }
+
+        }).start();
+    }
+
+    private String copyPDFToTempFile(Uri uri){
+        try {
+
+            // Abrir flujo del archivo seleccionado
+            InputStream inputStream = getContentResolver().openInputStream(uri);
+
+            // Crear archivo temporal dentro del directorio de caché de la app
+            File tempFile = new File(getCacheDir(), "temp_pdf_" + System.currentTimeMillis() + ".pdf");
+
+            FileOutputStream outputStream = new FileOutputStream(tempFile);
+
+            byte[] buffer = new byte[1024];
+            int bytesRead;
+            while ((bytesRead = inputStream.read(buffer)) != -1) {
+                outputStream.write(buffer, 0, bytesRead);
+            }
+
+            // Cerrar flujos
+            outputStream.close();
+            inputStream.close();
+
+            // Devolvemos una ruta física accesible para tu función sendPDF()
+            return tempFile.getAbsolutePath();
+
+        }catch (IOException e){
+
+            e.printStackTrace();
+            return null;
+        }
     }
 
     /**

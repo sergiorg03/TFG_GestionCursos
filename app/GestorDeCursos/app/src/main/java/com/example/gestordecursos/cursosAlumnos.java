@@ -2,6 +2,7 @@ package com.example.gestordecursos;
 
 import androidx.appcompat.app.AppCompatActivity;
 
+import android.app.AlertDialog;
 import android.content.Intent;
 import android.content.res.Resources;
 import android.os.Bundle;
@@ -28,6 +29,10 @@ import java.io.FileOutputStream;
 import java.io.IOException;
 import java.io.InputStream;
 import java.io.InputStreamReader;
+import java.net.HttpURLConnection;
+import java.net.MalformedURLException;
+import java.net.ProtocolException;
+import java.net.URL;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
@@ -306,7 +311,13 @@ public class cursosAlumnos extends AppCompatActivity {
             @Override
             public void onClick(View view) {
                 if(fv.contieneTexto(tv_curso1.getText().toString())){
-                    downloadPDF(ruta_pdf_curso1, tv_curso1.getText().toString());
+                    new AlertDialog.Builder(cursosAlumnos.this)
+                            .setTitle("Descargar curso")
+                            .setMessage("¿Deseas descargar el PDF del curso?")
+                            .setPositiveButton("Sí", (dialog, which) -> downloadPDF(id_curso1, tv_curso1.getText().toString()))
+                            .setNegativeButton("No", (dialog, which) -> dialog.dismiss())
+                            .show();
+                    //downloadPDF(ruta_pdf_curso1, tv_curso1.getText().toString());
                     nextClass(id_curso1);
                 }
             }
@@ -316,7 +327,13 @@ public class cursosAlumnos extends AppCompatActivity {
             @Override
             public void onClick(View view) {
                 if(fv.contieneTexto(tv_curso2.getText().toString())){
-                    downloadPDF(ruta_pdf_curso2, tv_curso2.getText().toString());
+                    new AlertDialog.Builder(cursosAlumnos.this)
+                            .setTitle("Descargar curso")
+                            .setMessage("¿Deseas descargar el PDF del curso?")
+                            .setPositiveButton("Sí", (dialog, which) -> downloadPDF(id_curso2, tv_curso2.getText().toString()))
+                            .setNegativeButton("No", (dialog, which) -> dialog.dismiss())
+                            .show();
+                    //downloadPDF(ruta_pdf_curso2, tv_curso2.getText().toString());
                     nextClass(id_curso2);
                 }
             }
@@ -326,7 +343,13 @@ public class cursosAlumnos extends AppCompatActivity {
             @Override
             public void onClick(View view) {
                 if(fv.contieneTexto(tv_curso3.getText().toString())){
-                    downloadPDF(ruta_pdf_curso3, tv_curso3.getText().toString());
+                    new AlertDialog.Builder(cursosAlumnos.this)
+                            .setTitle("Descargar curso")
+                            .setMessage("¿Deseas descargar el PDF del curso?")
+                            .setPositiveButton("Sí", (dialog, which) -> downloadPDF(id_curso3, tv_curso3.getText().toString()))
+                            .setNegativeButton("No", (dialog, which) -> dialog.dismiss())
+                            .show();
+                    //downloadPDF(ruta_pdf_curso3, tv_curso3.getText().toString());
                     nextClass(id_curso3);
                 }
             }
@@ -336,7 +359,13 @@ public class cursosAlumnos extends AppCompatActivity {
             @Override
             public void onClick(View view) {
                 if(fv.contieneTexto(tv_curso4.getText().toString())){
-                    downloadPDF(ruta_pdf_curso4, tv_curso4.getText().toString());
+                    new AlertDialog.Builder(cursosAlumnos.this)
+                            .setTitle("Descargar curso")
+                            .setMessage("¿Deseas descargar el PDF del curso?")
+                            .setPositiveButton("Sí", (dialog, which) -> downloadPDF(id_curso4, tv_curso4.getText().toString()))
+                            .setNegativeButton("No", (dialog, which) -> dialog.dismiss())
+                            .show();
+                    //downloadPDF(ruta_pdf_curso4, tv_curso4.getText().toString());
                     nextClass(id_curso4);
                 }
             }
@@ -346,7 +375,13 @@ public class cursosAlumnos extends AppCompatActivity {
             @Override
             public void onClick(View view) {
                 if(fv.contieneTexto(tv_curso5.getText().toString())){
-                    downloadPDF(ruta_pdf_curso5, tv_curso5.getText().toString());
+                    new AlertDialog.Builder(cursosAlumnos.this)
+                            .setTitle("Descargar curso")
+                            .setMessage("¿Deseas descargar el PDF del curso?")
+                            .setPositiveButton("Sí", (dialog, which) -> downloadPDF(id_curso5, tv_curso5.getText().toString()))
+                            .setNegativeButton("No", (dialog, which) -> dialog.dismiss())
+                            .show();
+                    //downloadPDF(ruta_pdf_curso5, tv_curso5.getText().toString());
                     nextClass(id_curso5);
                 }
             }
@@ -356,7 +391,13 @@ public class cursosAlumnos extends AppCompatActivity {
             @Override
             public void onClick(View view) {
                 if(fv.contieneTexto(tv_curso6.getText().toString())){
-                    downloadPDF(ruta_pdf_curso6, tv_curso6.getText().toString());
+                    new AlertDialog.Builder(cursosAlumnos.this)
+                            .setTitle("Descargar curso")
+                            .setMessage("¿Deseas descargar el PDF del curso?")
+                            .setPositiveButton("Sí", (dialog, which) -> downloadPDF(id_curso6, tv_curso6.getText().toString()))
+                            .setNegativeButton("No", (dialog, which) -> dialog.dismiss())
+                            .show();
+                    //downloadPDF(ruta_pdf_curso6, tv_curso6.getText().toString());
                     nextClass(id_curso6);
                 }
 
@@ -367,7 +408,13 @@ public class cursosAlumnos extends AppCompatActivity {
             @Override
             public void onClick(View view) {
                 if(fv.contieneTexto(tv_curso7.getText().toString())){
-                    downloadPDF(ruta_pdf_curso7, tv_curso7.getText().toString());
+                    new AlertDialog.Builder(cursosAlumnos.this)
+                            .setTitle("Descargar curso")
+                            .setMessage("¿Deseas descargar el PDF del curso?")
+                            .setPositiveButton("Sí", (dialog, which) -> downloadPDF(id_curso7, tv_curso7.getText().toString()))
+                            .setNegativeButton("No", (dialog, which) -> dialog.dismiss())
+                            .show();
+                    //downloadPDF(ruta_pdf_curso7, tv_curso7.getText().toString());
                     nextClass(id_curso7);
                 }
 
@@ -378,7 +425,13 @@ public class cursosAlumnos extends AppCompatActivity {
             @Override
             public void onClick(View view) {
                 if(fv.contieneTexto(tv_curso8.getText().toString())){
-                    downloadPDF(ruta_pdf_curso8, tv_curso8.getText().toString());
+                    new AlertDialog.Builder(cursosAlumnos.this)
+                            .setTitle("Descargar curso")
+                            .setMessage("¿Deseas descargar el PDF del curso?")
+                            .setPositiveButton("Sí", (dialog, which) -> downloadPDF(id_curso8, tv_curso8.getText().toString()))
+                            .setNegativeButton("No", (dialog, which) -> dialog.dismiss())
+                            .show();
+                    //downloadPDF(ruta_pdf_curso8, tv_curso8.getText().toString());
                     nextClass(id_curso8);
                 }
             }
@@ -388,7 +441,13 @@ public class cursosAlumnos extends AppCompatActivity {
             @Override
             public void onClick(View view) {
                 if(fv.contieneTexto(tv_curso9.getText().toString())){
-                    downloadPDF(ruta_pdf_curso9, tv_curso9.getText().toString());
+                    new AlertDialog.Builder(cursosAlumnos.this)
+                            .setTitle("Descargar curso")
+                            .setMessage("¿Deseas descargar el PDF del curso?")
+                            .setPositiveButton("Sí", (dialog, which) -> downloadPDF(id_curso9, tv_curso9.getText().toString()))
+                            .setNegativeButton("No", (dialog, which) -> dialog.dismiss())
+                            .show();
+                    //downloadPDF(ruta_pdf_curso9, tv_curso9.getText().toString());
                     nextClass(id_curso9);
                 }
             }
@@ -398,11 +457,71 @@ public class cursosAlumnos extends AppCompatActivity {
             @Override
             public void onClick(View view) {
                 if(fv.contieneTexto(tv_curso10.getText().toString())){
-                    downloadPDF(ruta_pdf_curso10, tv_curso10.getText().toString());
+                    new AlertDialog.Builder(cursosAlumnos.this)
+                            .setTitle("Descargar curso")
+                            .setMessage("¿Deseas descargar el PDF del curso?")
+                            .setPositiveButton("Sí", (dialog, which) -> downloadPDF(id_curso10, tv_curso10.getText().toString()))
+                            .setNegativeButton("No", (dialog, which) -> dialog.dismiss())
+                            .show();
+                    //downloadPDF(ruta_pdf_curso10, tv_curso10.getText().toString());
                     nextClass(id_curso10);
                 }
             }
         });
+    }
+
+    protected void downloadPDF(String idCurso, String nombre){
+
+        new Thread(() -> {
+
+            HttpURLConnection con = null;
+            InputStream is = null;
+            FileOutputStream fos = null;
+
+            try {
+
+                URL url = new URL(fv.getURL()+"downloadpdfs.php?id_curso=" + idCurso);
+                con = (HttpURLConnection) url.openConnection();
+                con.setRequestMethod("GET");
+                con.connect();
+
+                if (con.getResponseCode() == HttpURLConnection.HTTP_OK) {
+                    is = con.getInputStream();
+                    File directorio = Environment.getExternalStoragePublicDirectory(Environment.DIRECTORY_DOWNLOADS);
+                    File archivoDestino = new File(directorio, nombre + ".pdf");
+
+                    fos = new FileOutputStream(archivoDestino);
+
+                    byte[] buffer = new byte[4096];
+                    int bytesLeidos;
+                    while ((bytesLeidos = is.read(buffer)) != -1) {
+                        fos.write(buffer, 0, bytesLeidos);
+                    }
+
+                    runOnUiThread(() ->
+                            fv.mostrarMensaje(this, "Descarga completada en: " + archivoDestino.getAbsolutePath())
+                    );
+                } else {
+                    runOnUiThread(() ->
+                            fv.mostrarMensaje(this, "Error al descargar el PDF")
+                    );
+                }
+
+            } catch (Exception e) {
+                System.out.println("CURSOSALUMNOS:DOWNLOADPDF: ERROR AL DESCARGAR PDF. ");
+                e.printStackTrace();
+                runOnUiThread(() ->
+                        fv.mostrarMensaje(this, "Ocurrio un error a la hora de descargar el curso. ")
+                );
+            }finally {
+                try {
+                    if (is != null) is.close();
+                    if (fos != null) fos.close();
+                    if (con != null) con.disconnect();
+                } catch (IOException ignored) {}
+            }
+
+        }).start();
     }
 
     /**
@@ -423,6 +542,7 @@ public class cursosAlumnos extends AppCompatActivity {
      * Se descarga en la carperta downloads>cursos
      * @param ruta -- nombre del archivo
      */
+    /** Método antiguo
     public void downloadPDF(String ruta, String nombre){
         try {
             int id = getResources().getIdentifier(ruta, "raw", getPackageName());
@@ -430,7 +550,7 @@ public class cursosAlumnos extends AppCompatActivity {
             // Trazas
             /*System.out.println("Id Archivo--> "+R.raw.gestion_archivos_ubuntu);
             System.out.println("Id personal--> "+ id);
-            System.out.println("packageName--> "+ getPackageName());*/
+            System.out.println("packageName--> "+ getPackageName());* /
 
             InputStream is = getInputStream(id, nombre);
 
@@ -469,7 +589,7 @@ public class cursosAlumnos extends AppCompatActivity {
      * @param id -- Id para obtener el curso de la carpeta raw
      * @param nombre -- Nombre para obtener el curso de la carpeta downloads
      * @return -- Devuelve el inputStream correcto
-     */
+     * /
     public InputStream getInputStream(int id, String nombre){
         InputStream is = null;
         try {
@@ -490,6 +610,7 @@ public class cursosAlumnos extends AppCompatActivity {
         }
         return is;
     }
+    */
 
     /**
      * Metodo para mostrar los 10 cursos anteriores

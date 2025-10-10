@@ -15,9 +15,9 @@ if($_SERVER['REQUEST_METHOD'] == 'POST'){
 	$datos = json_decode(file_get_contents('php://input'), true);
 	
 	// Preparamos la consulta
-	$INSERT = 'INSERT INTO gestionCursos.cursos (nombre, ruta_pdf)
+	$INSERT = 'INSERT INTO gestionCursos.cursos (nombre, ruta_pdf, pdf)
                             VALUES
-                                (:nombre, :ruta);';
+                                (:nombre, :ruta, :pdf_file);';
     $INSERT_gestionar = 'INSERT INTO gestionCursos.gestionar (dni, id_curso, last_updatedate)
                                 VALUES
                                     (:dni, :id_curso, SYSDATE());';
@@ -25,6 +25,16 @@ if($_SERVER['REQUEST_METHOD'] == 'POST'){
 	// Asignamos los parametros a la consulta
 	$consulta->bindParam(':nombre', $datos['nombre']);
 	$consulta->bindParam(':ruta', $datos['ruta_pdf']);
+	// Si llega un archivo PDF, lo leemos
+    if (isset($_FILES['archivo'])) {
+        $contenido = file_get_contents($_FILES['archivo']['tmp_name']);
+        $consulta->bindParam(':pdf_file', $contenido, PDO::PARAM_LOB);
+    } else {
+        // Si no llega archivo, asignamos null
+        $null = null;
+        $consulta->bindParam(':pdf_file', $null, PDO::PARAM_NULL);
+    }
+
 	try{
 		$consulta->execute();
         $id = $conexion->lastInsertId();

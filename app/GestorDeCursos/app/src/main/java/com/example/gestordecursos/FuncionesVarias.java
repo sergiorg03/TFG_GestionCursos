@@ -29,7 +29,7 @@ public final class FuncionesVarias {
     static FuncionesVarias fv;
 
     private FuncionesVarias (){
-        this.IP = "192.168.1.105"; // Se deberá cambiar el valor de esta variable por el valor de la IP del propio ordenador para el correcto funcionamiento de la APP.
+        this.IP = "192.168.1.101"; // Se deberá cambiar el valor de esta variable por el valor de la IP del propio ordenador para el correcto funcionamiento de la APP.
         this.URL = "http://"+this.IP+"/tfg/app/API/";
         //System.out.println("IP: "+IP + " URL: "+ URL);
     }

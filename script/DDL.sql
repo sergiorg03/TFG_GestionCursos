@@ -60,7 +60,8 @@ CREATE TABLE IF NOT EXISTS gestionCursos.personas(
 CREATE TABLE IF NOT EXISTS gestionCursos.cursos(
 	id 				INT(2) PRIMARY KEY AUTO_INCREMENT,
 	nombre			VARCHAR(50), 
-	ruta_pdf		VARCHAR(255)
+	ruta_pdf		VARCHAR(255),
+	pdf 			LONGBLOB
 );
 
 -- Tabla test
